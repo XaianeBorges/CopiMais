@@ -1,12 +1,10 @@
 CopiMais
 =========
 
+O CopiMais é um sistema de gerenciamento para uma copiadora. Nele você poderá cadastrar produtos e serviços, registrar vendas e acompanhar estoque com alertas quando o estoque de produtos está baixo, acompanhar toda a parte financeira com opção de baixar relatórios de vendas mensais em Excel.
+
 Este repositório contém a aplicação CopiMais (backend Spring Boot + frontend React/Vite).
 
-Objetivo deste commit
-- Ajuste do frontend para permitir uso em produção (URL relativa / variável de ambiente).
-- Automatização do build do frontend dentro do build Maven do backend (plugins adicionados no pom.xml).
-- Criação de scripts de execução (run.bat, run.sh) e README com instruções básicas.
 
 Pre-requisitos para compilar (desenvolvedor que vai gerar o artefato)
 - Java JDK 17+
@@ -62,9 +60,3 @@ Ajuda / Próximos passos recomendados
 - (Opcional) Gerar instaladores nativos com jpackage para Windows/macOS/Linux.
 - Revisar e reforçar regras de segurança (endpoints protegidos, CORS, HTTPS).
 - Adicionar backup/rotina de migração do arquivo dados.db.
-
-Se quiser, posso:
-- Commitar essas mudanças em uma branch e criar um README mais detalhado com imagens ou passos de empacotamento com jpackage.
-- Gerar um script que automaticamente copie e renomeie o jar para distribuição.
-
-Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
