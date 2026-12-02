@@ -55,8 +55,3 @@ Como testar localmente (alternativa manual)
 3. Build backend e rodar:
    mvn clean package -DskipTests
    java -jar target/copimais-0.0.1-SNAPSHOT.jar
-
-Ajuda / Próximos passos recomendados
-- (Opcional) Gerar instaladores nativos com jpackage para Windows/macOS/Linux.
-- Revisar e reforçar regras de segurança (endpoints protegidos, CORS, HTTPS).
-- Adicionar backup/rotina de migração do arquivo dados.db.
