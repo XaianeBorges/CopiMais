@@ -105,7 +105,7 @@ export function LoginScreen() {
         
         <div className="bg-gray-50 p-6 text-center">
           <p className="text-[10px] text-gray-400 font-bold uppercase tracking-[0.3em]">
-            CopiMais v1.0 • Gerenciamento Offline
+            CopiMais v2.0 • Gerenciamento Offline
           </p>
         </div>
       </div>

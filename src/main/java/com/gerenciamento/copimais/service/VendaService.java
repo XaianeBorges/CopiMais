@@ -78,9 +78,18 @@ public class VendaService {
             } else if ("SERVICO".equalsIgnoreCase(itemReq.tipo())) {
                 Servico s = servicoRepository.findById(itemReq.id())
                     .orElseThrow(() -> new RuntimeException("Serviço não encontrado"));
-                
+
+                BigDecimal precoVendaEspecifico = s.getPreco();
+                if (itemReq.precoUnitario() != null) {
+                    precoVendaEspecifico = itemReq.precoUnitario();
+                }
+
+                if (precoVendaEspecifico == null || precoVendaEspecifico.compareTo(BigDecimal.ZERO) <= 0) {
+                    throw new RuntimeException("Preço do serviço deve ser maior que zero");
+                }
+
                 itemVenda.setServico(s);
-                itemVenda.setPrecoVendaUnitario(s.getPreco());
+                itemVenda.setPrecoVendaUnitario(precoVendaEspecifico);
                 itemVenda.setPrecoCompraUnitario(s.getPrecoCusto());
             }
 

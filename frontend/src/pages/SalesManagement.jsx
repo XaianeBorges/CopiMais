@@ -80,6 +80,34 @@ export function SalesManagement() {
     );
   };
 
+  const updateCartPrice = (id, tipo, value) => {
+    setCart(
+      cart.map((item) => {
+        if (item.id === id && item.tipo === tipo) {
+          return {
+            ...item,
+            precoUnitario: value === "" ? "" : Number(value),
+          };
+        }
+        return item;
+      }),
+    );
+  };
+
+  const validatePriceOnBlur = (id, tipo, value) => {
+    setCart(
+      cart.map((item) => {
+        if (item.id === id && item.tipo === tipo) {
+          const parsed = Number(value);
+          const finalPrice = Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+
+          return { ...item, precoUnitario: finalPrice };
+        }
+        return item;
+      }),
+    );
+  };
+
   const addToCart = (item) => {
     const isProduto = activeTab === "PRODUTO";
     if (isProduto && item.quantidadeEstoque <= 0) {
@@ -116,11 +144,24 @@ export function SalesManagement() {
   const getCartTotal = () =>
     cart.reduce((sum, i) => {
       const qty = parseInt(i.quantidade) || 0;
-      return sum + qty * i.precoUnitario;
+      const price = Number(i.precoUnitario) || 0;
+      return sum + qty * price;
     }, 0);
 
   const handleFinalizeSale = async () => {
     if (cart.length === 0) return alert("Carrinho vazio!");
+
+    const hasInvalidServicePrice = cart.some(
+      (item) =>
+        item.tipo === "SERVICO" &&
+        (!Number.isFinite(Number(item.precoUnitario)) || Number(item.precoUnitario) <= 0),
+    );
+
+    if (hasInvalidServicePrice) {
+      alert("Informe um preço válido para todos os serviços do carrinho.");
+      return;
+    }
+
     setLoading(true);
     const payload = {
       formaPagamento: paymentMethod,
@@ -128,6 +169,8 @@ export function SalesManagement() {
         id: i.id,
         quantidade: parseInt(i.quantidade) || 1,
         tipo: i.tipo,
+        precoUnitario:
+          i.tipo === "SERVICO" ? Number(i.precoUnitario) || 0 : undefined,
       })),
     };
 
@@ -254,11 +297,9 @@ export function SalesManagement() {
                         type="number"
                         className="w-16 p-2 bg-white border border-gray-200 rounded-xl text-center font-black text-blue-600 focus:ring-2 focus:ring-[#87CEEB] outline-none transition-all"
                         value={item.quantidade}
-                        // ATUALIZAÇÃO ENQUANTO DIGITA
                         onChange={(e) =>
                           updateCartQuantity(item.id, item.tipo, e.target.value)
                         }
-                        // VALIDAÇÃO QUANDO SAI DO CAMPO
                         onBlur={(e) =>
                           validateQuantityOnBlur(
                             item.id,
@@ -271,12 +312,41 @@ export function SalesManagement() {
                         Unidades
                       </span>
                     </div>
+                    {item.tipo === "SERVICO" && (
+                      <div className="mt-2 flex items-center gap-2">
+                        <label className="text-[10px] text-gray-400 font-black uppercase">
+                          Preço
+                        </label>
+                        <input
+                          type="number"
+                          min="0.01"
+                          step="0.01"
+                          className="w-24 p-2 bg-white border border-gray-200 rounded-xl text-center font-black text-green-600 focus:ring-2 focus:ring-[#87CEEB] outline-none transition-all"
+                          value={item.precoUnitario}
+                          onChange={(e) =>
+                            updateCartPrice(
+                              item.id,
+                              item.tipo,
+                              e.target.value,
+                            )
+                          }
+                          onBlur={(e) =>
+                            validatePriceOnBlur(
+                              item.id,
+                              item.tipo,
+                              e.target.value,
+                            )
+                          }
+                        />
+                      </div>
+                    )}
                   </div>
                   <div className="text-right ml-4">
                     <p className="font-black text-gray-800">
                       R${" "}
                       {(
-                        (parseInt(item.quantidade) || 0) * item.precoUnitario
+                        (parseInt(item.quantidade) || 0) *
+                        (Number(item.precoUnitario) || 0)
                       ).toFixed(2)}
                     </p>
                     <button

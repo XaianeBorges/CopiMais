@@ -1,7 +1,10 @@
 package com.gerenciamento.copimais.dtos;
 
+import java.math.BigDecimal;
+
 public record ItemVendaRequestDTO(
-    Long id,          
+    Long id,
     Integer quantidade,
-    String tipo       
+    String tipo,
+    BigDecimal precoUnitario
 ) {}
